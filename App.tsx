@@ -13,6 +13,7 @@ import {
 } from 'react-native-safe-area-context';
 import StackNavigation from './src/Navigation/StackNavigation';
 import { AppDataProvider } from './src/Context/AppData';
+import { ThemeProvider } from './src/Context/ThemeContext';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -31,9 +32,11 @@ function AppContent() {
   const safeAreaInsets = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
-      <StackNavigation />
-    </View>
+    <ThemeProvider>
+      <View style={styles.container}>
+        <StackNavigation />
+      </View>
+    </ThemeProvider>
   );
 }
 

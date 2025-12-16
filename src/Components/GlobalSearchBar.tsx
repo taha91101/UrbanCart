@@ -1,19 +1,23 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native'
 import React from 'react'
 import Ionicons from '@react-native-vector-icons/ionicons'
+import { useTheme } from '../Context/ThemeContext';
 
 const GlobalSearchBar = () => {
+    const {theme} = useTheme();
+    const styles = useStyles(theme);
     return (
         <View>
             <Ionicons name='search-outline' size={18} style={{ position: 'absolute', top: 22, left: 15, zIndex: 1, color: 'grey' }} />
-            <TextInput  placeholderTextColor={"grey"} placeholder='Search for products, brands and more' style={styles.search} />
+            <TextInput  placeholderTextColor={"grey"} placeholder='Search for products...' style={styles.search} />
         </View>
     )
 }
 
 export default GlobalSearchBar
 
-const styles = StyleSheet.create({
+const useStyles =(theme:any)=>{
+    return StyleSheet.create({
     search: {
         height: 45,
         width: '100%',
@@ -21,10 +25,10 @@ const styles = StyleSheet.create({
         marginTop: 10,
         paddingHorizontal: 40,
         paddingVertical: 8,
-        borderWidth: 0,
-        borderColor: '#fafafaff',    
+        borderWidth: 1,
+        borderColor: theme.borderColor,
         borderRadius: 8,
-        backgroundColor: '#e0e0e0ff',
+        backgroundColor: theme.cardBackground,
         color: '#000000ff'
     }
-})
+})}

@@ -7,8 +7,9 @@ import {
   Switch,
 } from 'react-native'
 import Ionicons from '@react-native-vector-icons/ionicons'
+import { useTheme } from '../Context/ThemeContext'
 
-const MenuItem = ({ icon, title, subtitle }: any) => (
+const MenuItem = ({ icon, title, subtitle,styles }: any) => (
   <View style={styles.menuRow}>
     <View style={styles.menuLeft}>
       <Ionicons name={icon} size={18} color="#2563EB" />
@@ -21,11 +22,12 @@ const MenuItem = ({ icon, title, subtitle }: any) => (
   </View>
 )
 
-const Divider = () => <View style={styles.dividerSmall} />
+const Divider = ({styles}:any) => <View style={styles.dividerSmall} />
 
 
 const ProfileScreen = () => {
-  const [darkMode, setDarkMode] = useState(false)
+  const {toggleTheme, mode,theme} = useTheme();
+  const styles = useStyles(theme);
 
   return (
     <View style={styles.screen}>
@@ -52,13 +54,15 @@ const ProfileScreen = () => {
           icon="cube-outline"
           title="My Orders"
           subtitle="5 active orders"
+          styles={styles}
         />
-        <Divider />
+        <Divider styles={styles} />
 
         <MenuItem
           icon="location-outline"
           title="Saved Addresses"
           subtitle="2 addresses"
+          styles={styles}
         />
       </View>
 
@@ -66,17 +70,17 @@ const ProfileScreen = () => {
       <View style={styles.card}>
         <View style={styles.settingRow}>
           <View style={styles.settingLeft}>
-            <Ionicons name="sunny-outline" size={18} color="#2563EB" />
+            <Ionicons name={mode=="light" ? "sunny-outline" : "moon-outline"} size={18} color="#2563EB" />
             <View>
               <Text style={styles.menuTitle}>Dark Mode</Text>
               <Text style={styles.menuSubtitle}>
-                {darkMode ? 'Enabled' : 'Disabled'}
+                {mode=="light" ? 'Light' : 'Dark'}
               </Text>
             </View>
           </View>
           <Switch
-            value={darkMode}
-            onValueChange={setDarkMode}
+            value={mode==='dark'}
+            onValueChange={toggleTheme}
             trackColor={{ false: '#E5E7EB', true: '#2563EB' }}
             thumbColor="#fff"
           />
@@ -94,10 +98,11 @@ const ProfileScreen = () => {
   )
 }
 
-const styles = StyleSheet.create({
+const useStyles = (theme:any)=>{
+  return StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     paddingHorizontal: 18,
     paddingTop: 24,
   },
@@ -105,27 +110,23 @@ const styles = StyleSheet.create({
   heading: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#111',
+    color: theme.text,
   },
 
   divider: {
     marginTop: 12,
     height: 1,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: theme.borderColor,
   },
 
   /* Cards */
   card: {
-    backgroundColor: '#fff',
-    borderRadius: 14,
+    backgroundColor: theme.cardBackground,
+    borderWidth: 1,
+    borderColor: theme.borderColor,
+    borderRadius: 12,
     padding: 14,
     marginTop: 14,
-
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowRadius: 8,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 3,
   },
 
   /* User */
@@ -147,7 +148,7 @@ const styles = StyleSheet.create({
   userName: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#111',
+    color: theme.text,
   },
 
   userEmail: {
@@ -172,7 +173,7 @@ const styles = StyleSheet.create({
   menuTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#111',
+    color: theme.text,
   },
 
   menuSubtitle: {
@@ -183,7 +184,7 @@ const styles = StyleSheet.create({
 
   dividerSmall: {
     height: 1,
-    backgroundColor: '#F1F5F9',
+    backgroundColor: theme.borderColor,
     marginVertical: 8,
   },
 
@@ -213,7 +214,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#EF4444',
   },
-})
+})}
 
 
 export default ProfileScreen

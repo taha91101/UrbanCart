@@ -10,11 +10,13 @@ import Ionicons from '@react-native-vector-icons/ionicons'
 import GlobalSearchBar from '../Components/GlobalSearchBar'
 import Categories from '../Components/Categories'
 import FeaturedProducts from '../Components/FeaturedProducts'
+import { useTheme } from '../Context/ThemeContext'
 
 
 
 const HomeScreen = () => {
- 
+  const {theme} = useTheme();
+  const styles = useStyles(theme);
 
   return (
     <View style={styles.screen}>
@@ -38,23 +40,24 @@ const HomeScreen = () => {
     </View>
   )
 }
-const styles = StyleSheet.create({
+const useStyles=(theme: any) =>{ 
+  return StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background, // Default to light background
   },
 
   /* Header */
   headerCard: {
     paddingVertical: 24,
     paddingHorizontal: 18,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background, // Default to light card background
   },
 
   heading: {
     fontSize: 26,
     fontWeight: '800',
-    color: '#111',
+    color: theme.text, // Default to light text color
   },
 
   tagline: {
@@ -69,10 +72,11 @@ const styles = StyleSheet.create({
 
   divider: {
     height: 1,
-    backgroundColor: '#E5E5E5',
+    backgroundColor: theme.borderColor,
     marginHorizontal: 15,
   }, 
 })
+}
 
 
 export default HomeScreen

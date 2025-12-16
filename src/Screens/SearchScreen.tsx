@@ -2,6 +2,7 @@ import { StyleSheet, Text, View, TouchableOpacity } from 'react-native'
 import React, { useState } from 'react'
 import Ionicons from '@react-native-vector-icons/ionicons'
 import GlobalSearchBar from '../Components/GlobalSearchBar'
+import { useTheme } from '../Context/ThemeContext'
 
 const SORT_OPTIONS = [
   'Featured',
@@ -11,6 +12,8 @@ const SORT_OPTIONS = [
 ]
 
 const SearchScreen = () => {
+  const{theme} = useTheme();
+  const styles = useStyles(theme);
   const [selectedSort, setSelectedSort] = useState('Featured')
   const [showDropdown, setShowDropdown] = useState(false)
 
@@ -27,7 +30,7 @@ const SearchScreen = () => {
         {/* Filters Row */}
         <View style={styles.filterRow}>
           <TouchableOpacity style={styles.filterButton}>
-            <Ionicons name="options-outline" size={16} color="#111" />
+            <Ionicons name="options-outline" size={16} color={theme.text} />
             <Text style={styles.filterText}>Filters</Text>
           </TouchableOpacity>
 
@@ -40,7 +43,7 @@ const SearchScreen = () => {
               <Ionicons
                 name={showDropdown ? 'chevron-up' : 'chevron-down'}
                 size={16}
-                color="#365be2"
+                color={theme.text}
               />
             </TouchableOpacity>
 
@@ -80,23 +83,24 @@ const SearchScreen = () => {
   )
 }
 
-const styles = StyleSheet.create({
+const useStyles = (theme: any) =>{
+  return StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
   },
 
   headerCard: {
     paddingTop: 24,
     paddingHorizontal: 18,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     zIndex: 10, // important for dropdown
   },
 
   heading: {
     fontSize: 22,
     fontWeight: '800',
-    color: '#111',
+    color: theme.text,
   },
 
   searchWrapper: {
@@ -112,9 +116,11 @@ const styles = StyleSheet.create({
   filterButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F4F5F7',
+    backgroundColor: theme.cardBackground,
     paddingHorizontal: 12,
     paddingVertical: 8,
+    borderWidth: 1,
+    borderColor: theme.borderColor,
     borderRadius: 10,
   },
 
@@ -122,7 +128,7 @@ const styles = StyleSheet.create({
     marginLeft: 6,
     fontSize: 14,
     fontWeight: '500',
-    color: '#111',
+    color: theme.text,
   },
 
   sortButton: {
@@ -134,13 +140,13 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 12,
     marginLeft: 12,
-    backgroundColor: '#fff',
+    backgroundColor: theme.cardBackground,
   },
 
   sortText: {
     fontSize: 14,
     fontWeight: '400',
-    // color: '#365be2',
+    color: theme.text,
     marginRight: 6,
   },
 
@@ -150,10 +156,10 @@ const styles = StyleSheet.create({
     top: 44,
     right: 0,
     width: 190,
-    backgroundColor: '#fff',
+    backgroundColor: theme.background,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#E5E5E5',
+    borderColor: theme.borderColor,
 
     shadowColor: '#000',
     shadowOpacity: 0.08,
@@ -169,7 +175,7 @@ const styles = StyleSheet.create({
 
   dropdownText: {
     fontSize: 14,
-    color: '#111',
+    color: theme.text,
   },
 
   activeItem: {
@@ -177,16 +183,16 @@ const styles = StyleSheet.create({
   },
 
   activeText: {
-    color: '#fff',
+    color: theme.text,
     fontWeight: '600',
   },
 
   divider: {
     marginTop: 18,
     height: 1,
-    backgroundColor: '#E5E5E5',
+    backgroundColor: theme.borderColor,
     marginHorizontal: 15,
   },
-})
+})}
 
 export default SearchScreen

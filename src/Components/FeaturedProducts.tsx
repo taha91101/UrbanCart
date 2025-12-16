@@ -3,12 +3,15 @@ import React from 'react'
 import Ionicons from '@react-native-vector-icons/ionicons'
 import { FlatList } from 'react-native-gesture-handler'
 import { useAppData } from '../Context/AppData'
+import { useTheme } from '../Context/ThemeContext'
 
 const { width } = Dimensions.get('window')
 const CARD_WIDTH = (width - 30 - 12) / 2
 
 const FeaturedProducts = () => {
     const { products } = useAppData()
+    const { theme } = useTheme()
+    const styles = useStyles(theme);
 
     const renderItem = ({ item }: any) => (
         <TouchableOpacity style={styles.card}>
@@ -21,7 +24,7 @@ const FeaturedProducts = () => {
                 />
             </View>
 
-            
+
             <View style={styles.content}>
                 <Text numberOfLines={2} style={styles.title}>
                     {item.title}
@@ -33,9 +36,9 @@ const FeaturedProducts = () => {
                         {item.rating}
                     </Text>
                 </View>
-                <View style={{ flexDirection: 'row' }}>
+                <View style={{ flexDirection: 'row',alignItems:'center' }}>
                     <Text style={styles.price}>${item.price}</Text>
-                    <Text style={{paddingHorizontal:5}}>{item.discountPercentage} %</Text>
+                    <Text style={{ paddingHorizontal: 5 ,color:theme.text,fontSize:10}}>{item.discountPercentage} %</Text>
                 </View>
             </View>
         </TouchableOpacity>
@@ -59,69 +62,66 @@ const FeaturedProducts = () => {
 
 export default FeaturedProducts
 
-const styles = StyleSheet.create({
-    section: {
-        paddingHorizontal: 15,
-        paddingBottom: 10,
-    },
+const useStyles = (theme: any) => {
+    return StyleSheet.create({
+        section: {
+            paddingHorizontal: 15,
+            paddingBottom: 10,
+        },
 
-    sectionTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        marginBottom: 14,
-        color: '#111',
-    },
+        sectionTitle: {
+            fontSize: 18,
+            fontWeight: '700',
+            marginBottom: 14,
+            color: theme.text,
+        },
 
-    columnWrapper: {
-        justifyContent: 'space-between',
-    },
+        columnWrapper: {
+            justifyContent: 'space-between',
+        },
 
-    card: {
-        width: CARD_WIDTH,
-        backgroundColor: '#fff',
-        borderRadius: 16,
-        marginBottom: 16,
-        overflow: 'hidden',
+        card: {
+            width: CARD_WIDTH,
+            backgroundColor: theme.cardBackground,
+            borderRadius: 16,
+            marginBottom: 16,
+            overflow: 'hidden',
+            borderWidth: 1,
+            borderColor: theme.borderColor,
+        },
 
-        // Shadow
-        shadowColor: '#000',
-        shadowOpacity: 0.06,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 4 },
-        elevation: 3,
-    },
+        image: {
+            width: '100%',
+            height: 140,
+        },
 
-    image: {
-        width: '100%',
-        height: 140,
-    },
+        content: {
+            padding: 10,
+        },
 
-    content: {
-        padding: 10,
-    },
+        title: {
+            fontSize: 14,
+            fontWeight: '600',
+            color: theme.text,
+            marginBottom: 6,
+        },
 
-    title: {
-        fontSize: 14,
-        fontWeight: '600',
-        color: '#111',
-        marginBottom: 6,
-    },
+        ratingRow: {
+            flexDirection: 'row',
+            alignItems: 'center',
+            marginBottom: 6,
+        },
 
-    ratingRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginBottom: 6,
-    },
+        rating: {
+            marginLeft: 4,
+            fontSize: 12,
+            color: '#5f5f5fff',
+        },
 
-    rating: {
-        marginLeft: 4,
-        fontSize: 12,
-        color: '#666',
-    },
-
-    price: {
-        fontSize: 15,
-        fontWeight: '700',
-        color: '#365be2',
-    },
-})
+        price: {
+            fontSize: 15,
+            fontWeight: '700',
+            color: '#365be2',
+        },
+    })
+}

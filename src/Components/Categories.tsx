@@ -3,12 +3,15 @@ import React, { useContext } from 'react'
 import Ionicons from '@react-native-vector-icons/ionicons'
 import { FlatList } from 'react-native-gesture-handler'
 import { useAppData } from '../Context/AppData'
+import { useTheme } from '../Context/ThemeContext'
 
 const { width } = Dimensions.get('window')
 const CARD_WIDTH = (width - 30 - 20) / 3 // padding + spacing
 
 const Categories = () => {
     const { categories } = useAppData()
+    const { theme } = useTheme();
+    const styles = useStyles(theme);
 
     const renderItem = ({ item }: any) => (
         <TouchableOpacity style={styles.categoryCard}>
@@ -33,48 +36,43 @@ const Categories = () => {
 
 export default Categories
 
-const styles = StyleSheet.create({
-    /* Category Card */
-    categoryCard: {
-        width: CARD_WIDTH,
-        height: 90,
-        backgroundColor: '#fff',
-        borderRadius: 16,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginBottom: 14,
+const useStyles = (theme: any) => {
+    return StyleSheet.create({
+        /* Category Card */
+        categoryCard: {
+            width: CARD_WIDTH,
+            height: 90,
+            backgroundColor: theme.cardBackground,
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: theme.borderColor,
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginBottom: 14,
+        },
 
-        // Shadow (iOS)
-        shadowColor: '#000',
-        shadowOpacity: 0.06,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 4 },
+        categoryLabel: {
+            marginTop: 6,
+            fontSize: 14,
+            fontWeight: '500',
+            color: theme.text,
+            textAlign: 'center',
+        },
+        /* Section */
+        section: {
+            padding: 15,
+        },
 
-        // Shadow (Android)
-        elevation: 3,
-    },
+        sectionTitle: {
+            fontSize: 18,
+            fontWeight: '700',
+            marginBottom: 14,
+            color: theme.text,
+        },
 
-    categoryLabel: {
-        marginTop: 6,
-        fontSize: 14,
-        fontWeight: '500',
-        color: '#111',
-        textAlign: 'center',
-    },
-    /* Section */
-    section: {
-        padding: 15,
-    },
+        columnWrapper: {
+            justifyContent: 'space-between',
+        },
 
-    sectionTitle: {
-        fontSize: 18,
-        fontWeight: '700',
-        marginBottom: 14,
-        color: '#111',
-    },
-
-    columnWrapper: {
-        justifyContent: 'space-between',
-    },
-
-})
+    })
+}
