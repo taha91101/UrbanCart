@@ -1,5 +1,5 @@
 import { Dimensions, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { useContext } from 'react'
+import React from 'react'
 import Ionicons from '@react-native-vector-icons/ionicons'
 import { FlatList } from 'react-native-gesture-handler'
 import { useAppData } from '../Context/AppData'
@@ -9,13 +9,25 @@ const { width } = Dimensions.get('window')
 const CARD_WIDTH = (width - 30 - 20) / 3 // padding + spacing
 
 const Categories = () => {
-    const { categories } = useAppData()
+    const { categories, selectedCategory, setSelectedCategory } = useAppData()
     const { theme } = useTheme();
     const styles = useStyles(theme);
 
     const renderItem = ({ item }: any) => (
-        <TouchableOpacity style={styles.categoryCard}>
-            <Ionicons name={item.icon} size={22} color="#365be2" />
+        <TouchableOpacity
+            style={[
+                styles.categoryCard,
+                selectedCategory === item.id && styles.activeCategoryCard,
+            ]}
+            onPress={() =>
+                setSelectedCategory(selectedCategory === item.id ? null : item.id)
+            }
+        >
+            <Ionicons
+                name={item.icon}
+                size={22}
+                color={selectedCategory === item.id ? theme.secondary : theme.primary}
+            />
             <Text style={styles.categoryLabel}>{item.label}</Text>
         </TouchableOpacity>
     )
@@ -49,6 +61,10 @@ const useStyles = (theme: any) => {
             justifyContent: 'center',
             alignItems: 'center',
             marginBottom: 14,
+        },
+        activeCategoryCard: {
+            borderColor: theme.secondary,
+            borderWidth: 1.5,
         },
 
         categoryLabel: {

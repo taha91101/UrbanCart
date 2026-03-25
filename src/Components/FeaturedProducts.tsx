@@ -1,27 +1,43 @@
-import { Dimensions, Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Dimensions, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React from 'react'
 import Ionicons from '@react-native-vector-icons/ionicons'
 import { FlatList } from 'react-native-gesture-handler'
 import { useAppData } from '../Context/AppData'
 import { useTheme } from '../Context/ThemeContext'
+import { Product } from '../types/product'
+import { useNavigation } from '@react-navigation/native'
 
 const { width } = Dimensions.get('window')
 const CARD_WIDTH = (width - 30 - 12) / 2
 
-const FeaturedProducts = () => {
-    const { products } = useAppData()
+const FeaturedProducts = ({products}: { products: Product[] }) => {
+    const { isInWishlist, toggleWishlist } = useAppData()
     const { theme } = useTheme()
+    const navigation = useNavigation<any>()
     const styles = useStyles(theme);
 
-    const renderItem = ({ item }: any) => (
-        <TouchableOpacity style={styles.card}>
+    const renderItem = ({ item }: { item: Product }) => (
+        <TouchableOpacity
+            style={styles.card}
+            onPress={() => navigation.navigate('ProductDetail', { product: item })}
+        >
             {/* Image */}
-            <View style={{ overflow: 'hidden', backgroundColor: '#f0efefff' }}>
+            <View style={styles.imageWrapper}>
                 <Image
                     source={{ uri: item.thumbnail }}
                     style={styles.image}
                     resizeMode="cover"
                 />
+                <TouchableOpacity
+                    style={styles.wishlistButton}
+                    onPress={() => toggleWishlist(item.id)}
+                >
+                    <Ionicons
+                        name={isInWishlist(item.id) ? 'heart' : 'heart-outline'}
+                        size={16}
+                        color={isInWishlist(item.id) ? '#EF4444' : theme.text}
+                    />
+                </TouchableOpacity>
             </View>
 
 
@@ -36,9 +52,9 @@ const FeaturedProducts = () => {
                         {item.rating}
                     </Text>
                 </View>
-                <View style={{ flexDirection: 'row',alignItems:'center' }}>
+                <View style={styles.priceRow}>
                     <Text style={styles.price}>${item.price}</Text>
-                    <Text style={{ paddingHorizontal: 5 ,color:theme.text,fontSize:10}}>{item.discountPercentage} %</Text>
+                    <Text style={styles.discount}>{item.discountPercentage} %</Text>
                 </View>
             </View>
         </TouchableOpacity>
@@ -51,7 +67,7 @@ const FeaturedProducts = () => {
             <FlatList
                 data={products}
                 renderItem={renderItem}
-                keyExtractor={(item) => item.id}
+                keyExtractor={(item) => String(item.id)}
                 numColumns={2}
                 columnWrapperStyle={styles.columnWrapper}
                 scrollEnabled={false}
@@ -94,6 +110,21 @@ const useStyles = (theme: any) => {
             width: '100%',
             height: 140,
         },
+        imageWrapper: {
+            overflow: 'hidden',
+            backgroundColor: '#f0efefff',
+        },
+        wishlistButton: {
+            position: 'absolute',
+            top: 10,
+            right: 10,
+            width: 30,
+            height: 30,
+            borderRadius: 15,
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: '#FFFFFFE5',
+        },
 
         content: {
             padding: 10,
@@ -122,6 +153,15 @@ const useStyles = (theme: any) => {
             fontSize: 15,
             fontWeight: '700',
             color: '#365be2',
+        },
+        priceRow: {
+            flexDirection: 'row',
+            alignItems: 'center',
+        },
+        discount: {
+            paddingHorizontal: 5,
+            color: theme.text,
+            fontSize: 10,
         },
     })
 }

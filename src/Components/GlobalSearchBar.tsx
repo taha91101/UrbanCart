@@ -1,15 +1,26 @@
-import { StyleSheet, Text, TextInput, View } from 'react-native'
+import { StyleSheet, TextInput, View } from 'react-native'
 import React from 'react'
 import Ionicons from '@react-native-vector-icons/ionicons'
 import { useTheme } from '../Context/ThemeContext';
 
-const GlobalSearchBar = () => {
+type GlobalSearchBarProps = {
+  searchText: string;
+  onChange: (value: string) => void;
+};
+
+const GlobalSearchBar = ({searchText,onChange}: GlobalSearchBarProps) => {
     const {theme} = useTheme();
     const styles = useStyles(theme);
     return (
         <View>
-            <Ionicons name='search-outline' size={18} style={{ position: 'absolute', top: 22, left: 15, zIndex: 1, color: 'grey' }} />
-            <TextInput  placeholderTextColor={"grey"} placeholder='Search for products...' style={styles.search} />
+            <Ionicons name='search-outline' size={18} style={styles.searchIcon} />
+            <TextInput 
+                value={searchText}
+                onChangeText={onChange}
+                placeholderTextColor={theme.text + '80'} 
+                placeholder='Search for products...' 
+                style={styles.search} 
+            />
         </View>
     )
 }
@@ -29,6 +40,13 @@ const useStyles =(theme:any)=>{
         borderColor: theme.borderColor,
         borderRadius: 8,
         backgroundColor: theme.cardBackground,
-        color: '#000000ff'
-    }
+        color: theme.text,
+    },
+    searchIcon: {
+      position: 'absolute',
+      top: 22,
+      left: 15,
+      zIndex: 1,
+      color: theme.text + '80',
+    },
 })}

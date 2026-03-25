@@ -5,7 +5,6 @@ export const lightTheme = {
   borderColor: '#E5E7EB',
   text: '#000000',
   primary: '#1E90FF',
-  secondary: '#FF69B4',
 };
 
 export const darkTheme = {
@@ -14,7 +13,6 @@ export const darkTheme = {
   borderColor: '#374151',
   text: '#ffffff',
   primary: '#1E90FF',
-  secondary: '#FF69B4',
 };
 
 export const themes = {

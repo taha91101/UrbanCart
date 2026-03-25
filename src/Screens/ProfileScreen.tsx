@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React from 'react'
 import {
   StyleSheet,
   Text,
@@ -13,7 +13,7 @@ const MenuItem = ({ icon, title, subtitle,styles }: any) => (
   <View style={styles.menuRow}>
     <View style={styles.menuLeft}>
       <Ionicons name={icon} size={18} color="#2563EB" />
-      <View style={{ marginLeft: 10 }}>
+      <View style={styles.menuLabelWrap}>
         <Text style={styles.menuTitle}>{title}</Text>
         <Text style={styles.menuSubtitle}>{subtitle}</Text>
       </View>
@@ -70,11 +70,11 @@ const ProfileScreen = () => {
       <View style={styles.card}>
         <View style={styles.settingRow}>
           <View style={styles.settingLeft}>
-            <Ionicons name={mode=="light" ? "sunny-outline" : "moon-outline"} size={18} color="#2563EB" />
+            <Ionicons name={mode === 'light' ? 'sunny-outline' : 'moon-outline'} size={18} color="#2563EB" />
             <View>
               <Text style={styles.menuTitle}>Dark Mode</Text>
               <Text style={styles.menuSubtitle}>
-                {mode=="light" ? 'Light' : 'Dark'}
+                {mode === 'light' ? 'Light' : 'Dark'}
               </Text>
             </View>
           </View>
@@ -168,6 +168,9 @@ const useStyles = (theme:any)=>{
   menuLeft: {
     flexDirection: 'row',
     alignItems: 'center',
+  },
+  menuLabelWrap: {
+    marginLeft: 10,
   },
 
   menuTitle: {

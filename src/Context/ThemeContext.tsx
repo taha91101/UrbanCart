@@ -29,8 +29,8 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     setMode(prev => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const setTheme = (mode: 'light' | 'dark') => {
-    setMode(mode);
+  const setTheme = (selectedMode: 'light' | 'dark') => {
+    setMode(selectedMode);
   };
 
   const value = useMemo(

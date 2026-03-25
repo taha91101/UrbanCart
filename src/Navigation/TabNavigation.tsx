@@ -1,4 +1,3 @@
-import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import HomeScreen from '../Screens/HomeScreen'
@@ -33,7 +32,7 @@ const TabNavigation = () => {
           marginBottom: 6,
         },
 
-        tabBarIcon: ({ color, size, focused }) => {
+        tabBarIcon: ({ color, size: _size, focused }) => {
           let iconName: any = 'home-outline';
 
           if (route.name === 'Home') {
@@ -58,5 +57,3 @@ const TabNavigation = () => {
 }
 
 export default TabNavigation
-
-const styles = StyleSheet.create({})
